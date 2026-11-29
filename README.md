@@ -5,7 +5,7 @@
 - **命令面板全中文**：把 0.9.29 的 **240 条内置动作**注册成中文包装命令（`cx.actions:list()` 导出，25 个中文分组）。`Ctrl+Shift+P` 直接打中文搜索执行，如「新建标签页」「向右拆分」「更换主题」「检查更新」。
 - **界面静态文字**：命令面板页签与底部提示、设置面板导航与正文（14 页标题、97 个节标题、12 页整页文案）、文件面板空目录、顶栏标签页右键菜单。
 
-适用版本：**Tern 0.9.29**（Windows x64 / macOS 实测 DOM 一致）。插件版本 **0.7.0**。
+适用版本：**Tern 0.9.29 / 0.9.38**（Windows x64 实测）。插件版本 **0.7.1**。
 
 ![设置面板中文导航](docs/localization-prefs-appearance.png)
 
@@ -51,7 +51,7 @@ tern plugin install ./tern-zh-cn --force
 ## 验证安装
 
 ```sh
-tern plugin list                     # 应显示  zh-cn 0.7.0 中文汉化 — window ready
+tern plugin list                     # 应显示  zh-cn 0.7.1 中文汉化 — window ready
 tern ctl css                         # 应含 plugin:local:zh-cn:styles 与 zh-cn-menus 两个样式表
 tern ctl palette                     # 命令面板，中文行 240 条
 ```
