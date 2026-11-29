@@ -1,7 +1,7 @@
 schema = 1
 id = "zh-cn"
 name = "中文汉化"
-version = "0.7.3"
+version = "0.7.4"
 window = "window.luau"
 styles = ["zh-cn.css", "zh-cn-menus.css", "zh-cn-tooltips.css"]
 

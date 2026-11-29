@@ -53,13 +53,13 @@
 .pop.ctx:not(:has(.tn-tc-sws)):has(> button.mi:nth-last-child(13)) > button.mi:nth-last-child(12)::after { content: "向下分屏"; }
 .pop.ctx:not(:has(.tn-tc-sws)):has(> button.mi:nth-last-child(13)) > button.mi:nth-last-child(13)::after { content: "向右分屏"; }
 
-/* 顶部一组：有选区时多出「复制」，第一条分隔线的位置随之前后移动 */
-.pop.ctx:not(:has(.tn-tc-sws)):has(> button.mi:nth-last-child(13)):has(> div.sep:nth-child(5)) > button.mi:nth-child(1)::after { content: "复制"; }
-.pop.ctx:not(:has(.tn-tc-sws)):has(> button.mi:nth-last-child(13)):has(> div.sep:nth-child(5)) > button.mi:nth-child(2)::after { content: "粘贴"; }
-.pop.ctx:not(:has(.tn-tc-sws)):has(> button.mi:nth-last-child(13)):has(> div.sep:nth-child(5)) > button.mi:nth-child(3)::after { content: "全选"; }
-.pop.ctx:not(:has(.tn-tc-sws)):has(> button.mi:nth-last-child(13)):has(> div.sep:nth-child(5)) > button.mi:nth-child(4)::after { content: "复制会话链接"; }
-.pop.ctx:not(:has(.tn-tc-sws)):has(> button.mi:nth-last-child(13)):has(> div.sep:nth-child(4)) > button.mi:nth-child(1)::after { content: "粘贴"; }
-.pop.ctx:not(:has(.tn-tc-sws)):has(> button.mi:nth-last-child(13)):has(> div.sep:nth-child(4)) > button.mi:nth-child(2)::after { content: "全选"; }
-.pop.ctx:not(:has(.tn-tc-sws)):has(> button.mi:nth-last-child(13)):has(> div.sep:nth-child(4)) > button.mi:nth-child(3)::after { content: "复制会话链接"; }
-.pop.ctx:not(:has(.tn-tc-sws)):has(> button.mi:nth-last-child(13)):has(> div.sep:nth-child(3)) > button.mi:nth-child(1)::after { content: "粘贴"; }
-.pop.ctx:not(:has(.tn-tc-sws)):has(> button.mi:nth-last-child(13)):has(> div.sep:nth-child(3)) > button.mi:nth-child(2)::after { content: "全选"; }
+/* 顶部一组：按第一条分隔线的位置定形态，条目序号用 nth-of-type 从 1 数 */
+.pop.ctx:not(:has(.tn-tc-sws)):has(> button.mi:nth-last-child(13)):has(> div.sep:nth-child(5)) > button.mi:nth-of-type(1)::after { content: "复制"; }
+.pop.ctx:not(:has(.tn-tc-sws)):has(> button.mi:nth-last-child(13)):has(> div.sep:nth-child(5)) > button.mi:nth-of-type(2)::after { content: "粘贴"; }
+.pop.ctx:not(:has(.tn-tc-sws)):has(> button.mi:nth-last-child(13)):has(> div.sep:nth-child(5)) > button.mi:nth-of-type(3)::after { content: "全选"; }
+.pop.ctx:not(:has(.tn-tc-sws)):has(> button.mi:nth-last-child(13)):has(> div.sep:nth-child(5)) > button.mi:nth-of-type(4)::after { content: "复制会话链接"; }
+.pop.ctx:not(:has(.tn-tc-sws)):has(> button.mi:nth-last-child(13)):has(> div.sep:nth-child(4)) > button.mi:nth-of-type(1)::after { content: "粘贴"; }
+.pop.ctx:not(:has(.tn-tc-sws)):has(> button.mi:nth-last-child(13)):has(> div.sep:nth-child(4)) > button.mi:nth-of-type(2)::after { content: "全选"; }
+.pop.ctx:not(:has(.tn-tc-sws)):has(> button.mi:nth-last-child(13)):has(> div.sep:nth-child(4)) > button.mi:nth-of-type(3)::after { content: "复制会话链接"; }
+.pop.ctx:not(:has(.tn-tc-sws)):has(> button.mi:nth-last-child(13)):has(> div.sep:nth-child(3)) > button.mi:nth-of-type(1)::after { content: "粘贴"; }
+.pop.ctx:not(:has(.tn-tc-sws)):has(> button.mi:nth-last-child(13)):has(> div.sep:nth-child(3)) > button.mi:nth-of-type(2)::after { content: "全选"; }

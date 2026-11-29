@@ -5,7 +5,7 @@
 - **命令面板全中文**：把 0.9.29 的 **240 条内置动作**注册成中文包装命令（`cx.actions:list()` 导出，25 个中文分组）。`Ctrl+Shift+P` 直接打中文搜索执行，如「新建标签页」「向右拆分」「更换主题」「检查更新」。
 - **界面静态文字**：命令面板页签与底部提示、设置面板导航与正文（14 页标题、97 个节标题、12 页整页文案）、文件面板空目录、顶栏标签页右键菜单、终端/聊天/PiP 窗格右键菜单（三种形态全覆盖）、设置页搜索框占位符、顶栏与窗口按钮的悬停提示（tooltip）。
 
-适用版本：**Tern 0.9.29 / 0.9.38**（Windows x64 实测）。插件版本 **0.7.3**。
+适用版本：**Tern 0.9.29 / 0.9.38**（Windows x64 实测）。插件版本 **0.7.4**。
 
 ![设置面板中文导航](docs/localization-prefs-appearance.png)
 
@@ -51,7 +51,7 @@ tern plugin install ./tern-zh-cn --force
 ## 验证安装
 
 ```sh
-tern plugin list                     # 应显示  zh-cn 0.7.3 中文汉化 — window ready
+tern plugin list                     # 应显示  zh-cn 0.7.4 中文汉化 — window ready
 tern ctl css                         # 应含 plugin:local:zh-cn:styles（三份样式表合并加载）
 tern ctl palette                     # 命令面板，中文行 240 条
 ```
@@ -82,6 +82,7 @@ tern plugin reload zh-cn      # 重载插件
 
 | 版本 | 内容 |
 |---|---|
+| 0.7.4 | 修复窗格右键菜单首组（复制 / 粘贴 / 全选 / 复制会话链接）整体串位：首组序号改用 `button.mi:nth-of-type(n)`，`nth-child` 会把分隔线算进去 |
 | 0.7.3 | 顶栏 / 窗口 / 窗格头 19 个按钮的悬停提示汉化（`body:has(TRIGGER:hover)` 白名单） |
 | 0.7.2 | 窗格（终端 / 聊天 / PiP）右键菜单三种形态全汉化；设置页搜索框占位符 |
 | 0.7.1 | 适配 Tern 0.9.38：补全设置页正文、主题格子提示、数据库/会话/主机页 |

@@ -63,17 +63,27 @@ PANE_TAIL = [
     (13, "向右分屏"),
 ]
 
-# 顶部一组：按「第一条分隔线是第几个子节点」判定组内条目
+PANE_SCOPE = ".pop.ctx:not(:has(.tn-tc-sws)):has(> button.mi:nth-last-child(13))"
+
+# 顶部一组：形态由「第一条分隔线是第几个子节点」判定，条目序号用 nth-of-type
+# 从 1 数（分隔线是 div、菜单项是 button，两者不同类，互不干扰）。
 # 4 条：复制、粘贴、全选、复制会话链接（有选区）
 # 3 条：粘贴、全选、复制会话链接
 # 2 条：粘贴、全选（终端面板无选区）
 PANE_HEAD = [
-    ("> div.sep:nth-child(5)", [(1, "复制"), (2, "粘贴"), (3, "全选"), (4, "复制会话链接")]),
-    ("> div.sep:nth-child(4)", [(1, "粘贴"), (2, "全选"), (3, "复制会话链接")]),
-    ("> div.sep:nth-child(3)", [(1, "粘贴"), (2, "全选")]),
+    ("> div.sep:nth-child(5)", ["复制", "粘贴", "全选", "复制会话链接"]),
+    ("> div.sep:nth-child(4)", ["粘贴", "全选", "复制会话链接"]),
+    ("> div.sep:nth-child(3)", ["粘贴", "全选"]),
 ]
 
-PANE_SCOPE = ".pop.ctx:not(:has(.tn-tc-sws)):has(> button.mi:nth-last-child(13))"
+# 【已废弃，勿启用】按快捷键芯片文字匹配：CSS 无法选择「文本等于某值」，
+# 项序又会随选区与「复制会话链接」有无而移动，所以首组定位一律以第一条
+# 分隔线为锚，前缀项不参与首组编号。
+# KEYED_HEAD = [
+#     ("ctrl+shift+c", "复制"),
+#     ("ctrl+shift+v", "粘贴"),
+#     ("ctrl+alt+shift+a", "全选"),
+# ]
 
 
 def gen():
@@ -97,9 +107,18 @@ def gen():
     out.append("%s > button.mi::after { font-size: 13px !important; font-weight: inherit; color: inherit; letter-spacing: 0; order: 1; }\n" % PANE_SCOPE)
     out.append("%s > button.mi > .sub { order: 3; }\n" % PANE_SCOPE)
     out.append("\n".join('%s > button.mi:nth-last-child(%d)::after { content: "%s"; }' % (PANE_SCOPE, n, t) for n, t in PANE_TAIL) + "\n")
-    out.append("\n/* 顶部一组：有选区时多出「复制」，第一条分隔线的位置随之前后移动 */\n")
-    for cond, rows in PANE_HEAD:
-        out.append("\n".join('%s:has(%s) > button.mi:nth-child(%d)::after { content: "%s"; }' % (PANE_SCOPE, cond, n, t) for n, t in rows) + "\n")
+
+    # 首组一律用「:nth-of-type」而不是「:nth-child」：分隔线是 div，菜单项是
+    # button，nth-of-type 只数同类兄弟，序号天然从分隔线后的第一项起算为 1，
+    # 不会被分隔线自身或前缀条目（复制会话链接）带偏。
+    # 4 条：复制、粘贴、全选、复制会话链接（有选区）
+    # 3 条：粘贴、全选、复制会话链接
+    # 2 条：粘贴、全选（终端面板无选区）
+    out.append("\n/* 顶部一组：按第一条分隔线的位置定形态，条目序号用 nth-of-type 从 1 数 */\n")
+    for i, (cond, labels) in enumerate(PANE_HEAD):
+        for n, t in enumerate(labels, start=1):
+            out.append('%s:has(%s) > button.mi:nth-of-type(%d)::after { content: "%s"; }\n'
+                       % (PANE_SCOPE, cond, n, t))
     return "".join(out)
 
 
