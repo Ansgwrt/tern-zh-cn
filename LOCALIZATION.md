@@ -174,10 +174,21 @@ div.pop.ctx[role="menu"]
 | 形态 | 首组 | 选择器 |
 |---|---|---|
 | 有选区 + 复制会话链接 | 复制 / 粘贴 / 全选 / 复制会话链接 | `:has(> div.sep:nth-child(5))` |
-| 无复制但有复制会话链接 | 粘贴 / 全选 / 复制会话链接 | `:has(> div.sep:nth-child(4))` |
-| 终端面板无选区 | 粘贴 / 全选 | `:has(> div.sep:nth-child(3))` |
+| 无选区（三项） | 复制 / 粘贴 / 全选 | `:has(> div.sep:nth-child(4))` |
+| 无选区（两项） | 粘贴 / 全选 | `:has(> div.sep:nth-child(3))` |
 
-**首组条目序号一律用 `button.mi:nth-of-type(n)`，不用 `:nth-child(n)`。** 分隔线是 `div`、菜单项是 `button`，两者不同类，`nth-of-type` 只数同类兄弟，序号天然从分隔线之后的第一项回到 1；用 `nth-child` 时序号要额外加 1 补偿分隔线自身，一旦某个形态多出一条前缀项（如「复制会话链接」）就会整体错位——0.7.4 之前的版本把「复制」写成 `nth-child(1)`，实际落到分隔线上，前两种形态的「复制 / 粘贴」因此整体串位。
+**首组条目序号一律用 `button.mi:nth-of-type(n)`，不用 `:nth-child(n)`。** 分隔线是 `div`、菜单项是 `button`，两者不同类，`nth-of-type` 只数同类兄弟，序号天然从分隔线之后的第一项回到 1；用 `:nth-child` 时序号要额外加 1 补偿分隔线自身，一旦某个形态多出一条前缀项（如「复制会话链接」）就会整体错位。
+
+**0.7.4 修正**：三项形态（`sep` 在第 4 个子节点）此前按「粘贴 / 全选 / 复制会话链接」写死，把原生菜单 dump 出来才对上 ——
+
+```
+1 Copy        Ctrl+Shift+C
+2 Paste       Ctrl+Shift+V
+3 Select all  Ctrl+Alt+Shift+A
+4 sep
+```
+
+即三项形态的真实顺序是**复制 / 粘贴 / 全选**，之前的表整体错一位（快捷键芯片对不上就是最直观的破绽：`Ctrl+Shift+C` 属于复制）。两项形态（`sep` 在第 3 个子节点）是 `Paste / Select all`，原映射无误。核对方法：先 `ctl css plugin:local:zh-cn:styles`（不带路径＝卸掉插件样式）看到原生英文菜单，`ctl tree` 取 `div.pop.ctx` 的 children，逐条对 `text` 与 `span.kbds` 芯片。
 
 做法：
 

@@ -72,7 +72,7 @@ PANE_SCOPE = ".pop.ctx:not(:has(.tn-tc-sws)):has(> button.mi:nth-last-child(13))
 # 2 条：粘贴、全选（终端面板无选区）
 PANE_HEAD = [
     ("> div.sep:nth-child(5)", ["复制", "粘贴", "全选", "复制会话链接"]),
-    ("> div.sep:nth-child(4)", ["粘贴", "全选", "复制会话链接"]),
+    ("> div.sep:nth-child(4)", ["复制", "粘贴", "全选"]),
     ("> div.sep:nth-child(3)", ["粘贴", "全选"]),
 ]
 
