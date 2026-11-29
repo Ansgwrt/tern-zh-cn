@@ -3,11 +3,12 @@
  * 同一个 .pop.ctx 容器服务窗格菜单、标签页菜单、文件菜单、PiP 菜单。
  * 因此只用「结构特征」定位，不按纯位置硬套：
  *   · 标签页菜单：唯一带色板（.tn-tc-sws）的菜单
- *   · 窗格菜单：恰好 13 个 button.mi（第 14 个不存在）
+ *   · 窗格菜单：≥13 个 button.mi 且无色板；尾部条目用 :nth-last-child 锚定
+ *     （有选区时顶部多出「复制」，「复制会话链接」也可能缺席，位置随之前后移动）
  * 注入方式：font-size:0 隐藏直接文本（应用侧对 .mi 有 !important 字号，必须跟着加），
  *   ::after 写中文，用 flex order 把文字排在图标之后、按键芯片之前。
  * 芯片在 0.9.38 里是 span.kbds.plain 的纯文本（不再有 .kbd 子节点），所以
- *   老版本按 `.kbd:nth-of-type(4)` 判定的签名失效——这就是 0.7.0 的菜单规则在 0.9.38 全线不动的原因。
+ *   老版本按 `.kbds > .kbd:nth-of-type(4)` 判定的签名失效——这就是 0.7.0 的菜单规则在 0.9.38 全线不动的原因。
  */
 
 /* ── 账户菜单（点左上角头像）──────────────────────────────────── */
@@ -36,19 +37,29 @@
 .pop.ctx:has(.tn-tc-sws) > .mi-row:has(.sld) + .mi-row:has(.sld)::after { content: "内存"; }
 
 /* ── 窗格右键菜单（终端 / 文件 / PiP 面板）────────────────────── */
-.pop.ctx:has(> button.mi:nth-of-type(13)):not(:has(> button.mi:nth-of-type(14))) > button.mi { font-size: 0 !important; }
-.pop.ctx:has(> button.mi:nth-of-type(13)):not(:has(> button.mi:nth-of-type(14))) > button.mi::after { font-size: 13px !important; font-weight: inherit; color: inherit; letter-spacing: 0; order: 1; }
-.pop.ctx:has(> button.mi:nth-of-type(13)):not(:has(> button.mi:nth-of-type(14))) > button.mi > .sub { order: 3; }
-.pop.ctx:has(> button.mi:nth-of-type(13)):not(:has(> button.mi:nth-of-type(14))) > button.mi:nth-of-type(1)::after { content: "粘贴"; }
-.pop.ctx:has(> button.mi:nth-of-type(13)):not(:has(> button.mi:nth-of-type(14))) > button.mi:nth-of-type(2)::after { content: "全选"; }
-.pop.ctx:has(> button.mi:nth-of-type(13)):not(:has(> button.mi:nth-of-type(14))) > button.mi:nth-of-type(3)::after { content: "向右分屏"; }
-.pop.ctx:has(> button.mi:nth-of-type(13)):not(:has(> button.mi:nth-of-type(14))) > button.mi:nth-of-type(4)::after { content: "向下分屏"; }
-.pop.ctx:has(> button.mi:nth-of-type(13)):not(:has(> button.mi:nth-of-type(14))) > button.mi:nth-of-type(5)::after { content: "把窗格移到标签页…"; }
-.pop.ctx:has(> button.mi:nth-of-type(13)):not(:has(> button.mi:nth-of-type(14))) > button.mi:nth-of-type(6)::after { content: "把窗格移到窗口…"; }
-.pop.ctx:has(> button.mi:nth-of-type(13)):not(:has(> button.mi:nth-of-type(14))) > button.mi:nth-of-type(7)::after { content: "停放窗格"; }
-.pop.ctx:has(> button.mi:nth-of-type(13)):not(:has(> button.mi:nth-of-type(14))) > button.mi:nth-of-type(8)::after { content: "在回滚缓冲里查找"; }
-.pop.ctx:has(> button.mi:nth-of-type(13)):not(:has(> button.mi:nth-of-type(14))) > button.mi:nth-of-type(9)::after { content: "在编辑器里打开回滚缓冲"; }
-.pop.ctx:has(> button.mi:nth-of-type(13)):not(:has(> button.mi:nth-of-type(14))) > button.mi:nth-of-type(10)::after { content: "清屏并清除回滚"; }
-.pop.ctx:has(> button.mi:nth-of-type(13)):not(:has(> button.mi:nth-of-type(14))) > button.mi:nth-of-type(11)::after { content: "录制窗格"; }
-.pop.ctx:has(> button.mi:nth-of-type(13)):not(:has(> button.mi:nth-of-type(14))) > button.mi:nth-of-type(12)::after { content: "重启 Shell"; }
-.pop.ctx:has(> button.mi:nth-of-type(13)):not(:has(> button.mi:nth-of-type(14))) > button.mi:nth-of-type(13)::after { content: "关闭块"; }
+.pop.ctx:not(:has(.tn-tc-sws)):has(> button.mi:nth-last-child(13)) { min-width: 300px; }
+.pop.ctx:not(:has(.tn-tc-sws)):has(> button.mi:nth-last-child(13)) > button.mi { font-size: 0 !important; }
+.pop.ctx:not(:has(.tn-tc-sws)):has(> button.mi:nth-last-child(13)) > button.mi::after { font-size: 13px !important; font-weight: inherit; color: inherit; letter-spacing: 0; order: 1; }
+.pop.ctx:not(:has(.tn-tc-sws)):has(> button.mi:nth-last-child(13)) > button.mi > .sub { order: 3; }
+.pop.ctx:not(:has(.tn-tc-sws)):has(> button.mi:nth-last-child(13)) > button.mi:nth-last-child(1)::after { content: "关闭块"; }
+.pop.ctx:not(:has(.tn-tc-sws)):has(> button.mi:nth-last-child(13)) > button.mi:nth-last-child(3)::after { content: "重启 Shell"; }
+.pop.ctx:not(:has(.tn-tc-sws)):has(> button.mi:nth-last-child(13)) > button.mi:nth-last-child(4)::after { content: "录制窗格"; }
+.pop.ctx:not(:has(.tn-tc-sws)):has(> button.mi:nth-last-child(13)) > button.mi:nth-last-child(5)::after { content: "清屏并清除回滚"; }
+.pop.ctx:not(:has(.tn-tc-sws)):has(> button.mi:nth-last-child(13)) > button.mi:nth-last-child(6)::after { content: "在编辑器里打开回滚缓冲"; }
+.pop.ctx:not(:has(.tn-tc-sws)):has(> button.mi:nth-last-child(13)) > button.mi:nth-last-child(7)::after { content: "在回滚缓冲里查找"; }
+.pop.ctx:not(:has(.tn-tc-sws)):has(> button.mi:nth-last-child(13)) > button.mi:nth-last-child(9)::after { content: "停放窗格"; }
+.pop.ctx:not(:has(.tn-tc-sws)):has(> button.mi:nth-last-child(13)) > button.mi:nth-last-child(10)::after { content: "把窗格移到窗口…"; }
+.pop.ctx:not(:has(.tn-tc-sws)):has(> button.mi:nth-last-child(13)) > button.mi:nth-last-child(11)::after { content: "把窗格移到标签页…"; }
+.pop.ctx:not(:has(.tn-tc-sws)):has(> button.mi:nth-last-child(13)) > button.mi:nth-last-child(12)::after { content: "向下分屏"; }
+.pop.ctx:not(:has(.tn-tc-sws)):has(> button.mi:nth-last-child(13)) > button.mi:nth-last-child(13)::after { content: "向右分屏"; }
+
+/* 顶部一组：有选区时多出「复制」，第一条分隔线的位置随之前后移动 */
+.pop.ctx:not(:has(.tn-tc-sws)):has(> button.mi:nth-last-child(13)):has(> div.sep:nth-child(5)) > button.mi:nth-child(1)::after { content: "复制"; }
+.pop.ctx:not(:has(.tn-tc-sws)):has(> button.mi:nth-last-child(13)):has(> div.sep:nth-child(5)) > button.mi:nth-child(2)::after { content: "粘贴"; }
+.pop.ctx:not(:has(.tn-tc-sws)):has(> button.mi:nth-last-child(13)):has(> div.sep:nth-child(5)) > button.mi:nth-child(3)::after { content: "全选"; }
+.pop.ctx:not(:has(.tn-tc-sws)):has(> button.mi:nth-last-child(13)):has(> div.sep:nth-child(5)) > button.mi:nth-child(4)::after { content: "复制会话链接"; }
+.pop.ctx:not(:has(.tn-tc-sws)):has(> button.mi:nth-last-child(13)):has(> div.sep:nth-child(4)) > button.mi:nth-child(1)::after { content: "粘贴"; }
+.pop.ctx:not(:has(.tn-tc-sws)):has(> button.mi:nth-last-child(13)):has(> div.sep:nth-child(4)) > button.mi:nth-child(2)::after { content: "全选"; }
+.pop.ctx:not(:has(.tn-tc-sws)):has(> button.mi:nth-last-child(13)):has(> div.sep:nth-child(4)) > button.mi:nth-child(3)::after { content: "复制会话链接"; }
+.pop.ctx:not(:has(.tn-tc-sws)):has(> button.mi:nth-last-child(13)):has(> div.sep:nth-child(3)) > button.mi:nth-child(1)::after { content: "粘贴"; }
+.pop.ctx:not(:has(.tn-tc-sws)):has(> button.mi:nth-last-child(13)):has(> div.sep:nth-child(3)) > button.mi:nth-child(2)::after { content: "全选"; }

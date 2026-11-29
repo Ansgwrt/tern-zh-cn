@@ -1330,6 +1330,17 @@ out.append("""
 .pf-doc .pf-row > .pf-lbl { flex: 1 1 100%; min-width: 0; align-self: stretch; }
 .pf-doc .pf-lbl > .t, .pf-doc .pf-lbl > .h { min-width: 100%; }
 
+/* 设置页顶部搜索框的占位提示（placeholder 无法用 content 改写，用覆盖层顶替）：
+ * 静止时显示中文覆盖层；聚焦时收起覆盖层并让占位文字透明，只留光标与放大镜图标。 */
+.pf-search { position: relative; }
+.pf-search > input.fld-in::placeholder { color: transparent; }
+.pf-search::after {
+  content: "搜索设置";
+  position: absolute; left: 32px; top: 50%; transform: translateY(-50%);
+  font-size: 13px; color: rgb(122, 132, 130); letter-spacing: 0; pointer-events: none;
+}
+.pf-search:has(> input:focus)::after { content: ""; }
+
 /* 中文在字身框里比拉丁字母更靠上：统一下移 1px，用负 margin 抵掉高度，不影响排版流。 */
 h1.pf-title, .pf-sec-t, .pf-lbl > .t, .pf-lbl > .h, .pf-seg > button, .pf-ctl .btn,
 .pf-brand .pf-name, .pf-group > .nav-head, .pf-groups .nav-row .lbl,

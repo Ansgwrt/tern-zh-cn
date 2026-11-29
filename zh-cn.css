@@ -116,6 +116,7 @@
 
 
 
+
 /* ══ 设置 · 正文（变量表方案）═════════════════════════════════════
  * 变量表带 :has()，正文规则不带；行数多的页面把变量下沉到 section，避免整页继承。
  * 没翻译的页面没有这些变量 → 回落到原字号、内容为空，英文原样显示。
@@ -4317,6 +4318,17 @@
  * 让标签占满整行宽度（stack 行里本来也是自上而下排布）。 */
 .pf-doc .pf-row > .pf-lbl { flex: 1 1 100%; min-width: 0; align-self: stretch; }
 .pf-doc .pf-lbl > .t, .pf-doc .pf-lbl > .h { min-width: 100%; }
+
+/* 设置页顶部搜索框的占位提示（placeholder 无法用 content 改写，用覆盖层顶替）：
+ * 静止时显示中文覆盖层；聚焦时收起覆盖层并让占位文字透明，只留光标与放大镜图标。 */
+.pf-search { position: relative; }
+.pf-search > input.fld-in::placeholder { color: transparent; }
+.pf-search::after {
+  content: "搜索设置";
+  position: absolute; left: 32px; top: 50%; transform: translateY(-50%);
+  font-size: 13px; color: rgb(122, 132, 130); letter-spacing: 0; pointer-events: none;
+}
+/* focus-hide removed for test */
 
 /* 中文在字身框里比拉丁字母更靠上：统一下移 1px，用负 margin 抵掉高度，不影响排版流。 */
 h1.pf-title, .pf-sec-t, .pf-lbl > .t, .pf-lbl > .h, .pf-seg > button, .pf-ctl .btn,

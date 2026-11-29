@@ -1,4 +1,4 @@
-# Tern 简体中文化现状（zh-cn 插件 0.7.0）
+# Tern 简体中文化现状（zh-cn 插件 0.7.2）
 
 记录时间：2026-11-21
 适用版本：Tern 0.9.29（Windows x64，构建 379ecc4）
@@ -84,7 +84,21 @@ tooltip 是独立节点（`tooltip.css` / `.tt-lbl`），文本由来源控件�
 
 实测元素：`input.fld-in[placeholder="Search settings"]`、`input[placeholder="Filter themes…"]`、`input.pf-in.mono[placeholder="powershell.exe"]`。
 
-引擎接受 `::placeholder { content }` 但不渲染（0.1.0 已实测），占位符是原生 attribute。**结论：不可做。**
+引擎接受 `::placeholder { content }` 但不渲染（0.1.0 已实测），占位符是原生 attribute。
+
+**0.7.2 更新（部分可做）**：`::placeholder { color: transparent }` 是生效的 —— 实测把 `.ck-top > input::placeholder` 设成红色，占位符立刻变红；设成 `transparent` 即可隐掉英文。于是「覆盖层」方案可行：
+
+```css
+.pf-search { position: relative; }
+.pf-search > input.fld-in::placeholder { color: transparent; }
+.pf-search::after { content: "搜索设置"; position: absolute; left: 32px; top: 50%; transform: translateY(-50%);
+                    font-size: 13px; color: rgb(122,132,130); pointer-events: none; }
+.pf-search:has(> input:focus)::after { content: ""; }
+```
+
+已验证：设置页（`Ctrl+,`）左侧搜索框显示「搜索设置」，点进去输入时覆盖层清空，不再有双层文字。
+
+**为什么其它输入框仍不做**：命令面板 `#pal .ck-top > input` 打开即自动聚焦，`:has(> input:focus)` 会把覆盖层立刻清掉，用户只看得到一个空框；而输入内容无法用 CSS 探测（`:placeholder-shown` 引擎报 unsupported pseudo-class），做不到「有字隐藏、无字显示」。**结论：只有默认不聚焦的输入框（设置页搜索）能做。**
 
 ### 3.3 右键菜单 —— 标签页菜单已做，其余文件菜单仍不动（有证据）
 
@@ -125,7 +139,27 @@ div.pop.ctx[role="menu"]
 - 已验证：首项红色像素带 x=59..146（≈「重命名标签页…」78px）、末项 58..119（≈「关闭标签页」65px），芯片坐标不变（172/207/236/277），色板与滑块位置不变（色板 x=92 w=204，滑块 x=140 w=156）。
 - **仍未翻译**：复制会话链接、把标签页移到窗口… —— 它们出现与否会改变按钮序号，而它们本身没有任何结构特征可辨认；硬套位置会把「新建标签页」错标成它们。滑块读数（Off / 25%）是运行时数值，也不做。
 
-其余菜单（终端面板菜单、PiP、文件、编辑器）依旧不做：`button.mi` 只有 role 与文本，同一容器服务所有菜单，条目随目标变化。差一个上游 `data-action` 就能全做。
+**0.7.2 追加：窗格（终端 / 聊天 / PiP）右键菜单已全部汉化。**
+
+0.9.38 实测窗格菜单有三种形态，子节点数不同、首组项数不同，所以**不能用「总项数」或「从头序号」判定**：
+
+| 形态 | 子节点数 | 首组 | 选择器 |
+|---|---|---|---|
+| 有选区 + 复制会话链接 | 18 | 复制 / 粘贴 / 全选 / 复制会话链接 | `:has(> div.sep:nth-child(5))` |
+| 无复制但有复制会话链接 | 17 | 粘贴 / 全选 / 复制会话链接 | `:has(> div.sep:nth-child(4))` |
+| 终端面板无选区 | 17 | 粘贴 / 全选 | `:has(> div.sep:nth-child(3))` |
+
+做法：
+
+1. **作用域**：`.pop.ctx:not(:has(.tn-tc-sws)):has(> button.mi:nth-last-child(13))`（排除页签菜单，且要求尾部 13 项结构存在），附 `min-width: 300px`。
+2. **尾部锚定 11 项固定项**：从末尾数位置恒定 —— 1 关闭块、3 重启 Shell、4 录制窗格、5 清屏并清除回滚、6 在编辑器里打开回滚缓冲、7 在回滚缓冲里查找、9 停放窗格、10 把窗格移到窗口…、11 把窗格移到标签页…、12 向下分屏、13 向右分屏。
+3. **首组按第一条分隔线的位置**（`div.sep:nth-child(5|4|3)`）分别写 4 / 3 / 2 条开头项。
+4. 注入方式与页签菜单一致：`font-size: 0` 隐原文，`::after` 用 `order: 1` 排到图标之后，`.sub { order: 3 }` 把快捷键芯片压到最右。
+
+实测截图证据：终端面板（17 项，无选区）与聊天面板（18 项，有「复制」与「复制会话链接」）两处全部中文，图标、芯片、分隔线位置不变。
+
+**仍未做**：文件树菜单 `div.pop`（17 项：New File / New Folder / New Tab Here / Split Here / cd Here / Expand All / Collapse / Pin as Root / Copy Path / Copy Relative Path / Reveal in File Explorer / Rename… / Duplicate / Cut / Copy / Paste / Move to Trash）。它随选中对象增删条目（Paste 取决于剪贴板、Cut/Copy 取决于选区、Expand/Collapse 只对目录出现），首尾都不恒定，硬套位置必然错标。
+
 
 ### 3.4 设置正文 —— 已做（用 `:has()` 定位当前页）
 

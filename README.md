@@ -3,9 +3,9 @@
 [Tern](https://stencil.so/tern)（Stencil 的 Rust 原生终端）的简体中文插件。Tern 目前没有 i18n 框架，本插件用官方插件机制做「半汉化」：
 
 - **命令面板全中文**：把 0.9.29 的 **240 条内置动作**注册成中文包装命令（`cx.actions:list()` 导出，25 个中文分组）。`Ctrl+Shift+P` 直接打中文搜索执行，如「新建标签页」「向右拆分」「更换主题」「检查更新」。
-- **界面静态文字**：命令面板页签与底部提示、设置面板导航与正文（14 页标题、97 个节标题、12 页整页文案）、文件面板空目录、顶栏标签页右键菜单。
+- **界面静态文字**：命令面板页签与底部提示、设置面板导航与正文（14 页标题、97 个节标题、12 页整页文案）、文件面板空目录、顶栏标签页右键菜单、终端/聊天/PiP 窗格右键菜单（三种形态全覆盖）、设置页搜索框占位符。
 
-适用版本：**Tern 0.9.29 / 0.9.38**（Windows x64 实测）。插件版本 **0.7.1**。
+适用版本：**Tern 0.9.29 / 0.9.38**（Windows x64 实测）。插件版本 **0.7.2**。
 
 ![设置面板中文导航](docs/localization-prefs-appearance.png)
 
@@ -51,7 +51,7 @@ tern plugin install ./tern-zh-cn --force
 ## 验证安装
 
 ```sh
-tern plugin list                     # 应显示  zh-cn 0.7.1 中文汉化 — window ready
+tern plugin list                     # 应显示  zh-cn 0.7.2 中文汉化 — window ready
 tern ctl css                         # 应含 plugin:local:zh-cn:styles 与 zh-cn-menus 两个样式表
 tern ctl palette                     # 命令面板，中文行 240 条
 ```
@@ -60,7 +60,7 @@ tern ctl palette                     # 命令面板，中文行 240 条
 
 1. `Ctrl+Shift+P` → 输入「新建」→ 出现中文命令；
 2. `Ctrl+,` → 左侧导航是「应用 / 系统」+ 中文项，正文中文；
-3. 右键顶栏标签页 → 「重命名标签页…」「关闭标签页」等。
+3. 右键顶栏标签页 → 「重命名标签页…」「关闭标签页」等；右键任意窗格 → 「向右分屏」「关闭块」等。
 
 ---
 
@@ -98,10 +98,12 @@ tern plugin remove zh-cn
 | 设置正文整页：通用、智能体、外观、终端、会话、主机、高级、笔记本、Carly、插件、数据库、Git、键盘 | ✅ |
 | 文件面板空目录 | ✅ |
 | 顶栏标签页右键菜单：8 项 | ✅ |
+| 窗格（终端/聊天/PiP）右键菜单：18 项 / 17 项两种首组、共 3 种形态 | ✅ |
+| 设置页搜索框占位符（「搜索设置」）| ✅ |
 | 透镜页正文 | ⏳ 待做 |
-| 终端/文件/PiP 右键菜单 | ⛔ 需要上游给菜单项加 `data-action` |
+| 文件树右键菜单（`div.pop`，17 项随选中对象变化）| ⛔ 条目集合不稳定，硬套位置会错标 |
 | 标签栏、工具栏按钮的 tooltip | ⛔ 文字只存在于 `title` 属性 |
-| 输入框占位符 | ⛔ 引擎不渲染 `::placeholder { content }` |
+| 其余输入框占位符（命令面板、主题过滤、Shell 路径）| ⛔ 命令面板输入框自动聚焦，覆盖层会被立刻隐藏；`::placeholder{content}` 不渲染 |
 | toast / 错误 / 对话框 | ⛔ 运行时字符串，无文本钩子 |
 
 逐项依据与实测 DOM 见 [LOCALIZATION.md](LOCALIZATION.md)。
@@ -123,7 +125,8 @@ tern plugin remove zh-cn
 - `zh-cn.css`：`font-size: 0` 隐藏原文 + `::after { content: "中文" }` 注入。
   - 页面级翻译用「变量表」：14 条带 `:has()` 的规则按「被选中的导航项」判定当前页，正文规则用 `var()` 取值 —— 引擎在有 `:has()` 时会丧失规则索引，键盘页会从 0.26s 恶化到 2.3s。
   - 中文比拉丁字在字身框里更靠上，统一 `padding-top: 1px; margin-bottom: -1px` 做 1px 视觉对齐（伪元素上 `position/transform/vertical-align` 被引擎忽略）。
-- `zh-cn-menus.css`：标签页右键菜单，按结构特征（4 个按键芯片、色板、滑块、末两项）定位，`flex order` 把中文排到图标之后、芯片之前。
+- `zh-cn-menus.css`：标签页菜单按结构特征（4 个按键芯片、色板、滑块、末两项）定位；窗格菜单用「尾部 `:nth-last-child` 锚定 11 项固定项 + 首组按第一条 `div.sep` 的位置区分 4/3/2 项」，`flex order` 把中文排到图标之后、芯片之前。
+- 占位符覆盖层：`.pf-search` 上叠一个绝对定位的 `::after` 中文，配合 `> input::placeholder { color: transparent }` 隐掉英文；聚焦时清空 `::after`。
 
 ### 生成器（开发用）
 
