@@ -1,6 +1,6 @@
-# Tern 简体中文化现状（zh-cn 插件 0.7.2）
+# Tern 简体中文化现状（zh-cn 插件 0.7.3）
 
-记录时间：2026-11-21
+记录时间：2026-11-29
 适用版本：Tern 0.9.29（Windows x64，构建 379ecc4）
 上游：`github.com/maicent/tern-zh-cn` 0.1.0，本地已按 0.9.29 实测 DOM 重写并扩展
 
@@ -67,7 +67,7 @@
 
 ## 3. 英文仍在的地方：逐项原因（都是实测，不是猜）
 
-### 3.1 只存在于 `title` 的工具提示 —— 不可做
+### 3.1 工具提示（tooltip） —— 0.7.3 部分可做
 
 实测：标签栏每个图标按钮只有 `title`，没有独立文字节点：
 
@@ -78,7 +78,35 @@ button.icon-btn.tb-prefs[title="Settings…  Ctrl+,"]
 button.tn-session-tab[title="Default · Switch session…  Ctrl+Shift+Space"]
 ```
 
-tooltip 是独立节点（`tooltip.css` / `.tt-lbl`），文本由来源控件的 `title` 生成，节点上不保留来源属性，CSS 无法"按来源换文案"；隐藏 tooltip 再给每个控件写 `:hover::after` 会让所有没覆盖到的提示一起消失。**结论：整类不可做，只能等上游 i18n。**
+tooltip 是**单例**节点，悬停时由触发控件把文字写进去：
+
+```
+div.tooltip
+  ├─ span.tt-lbl        ← 标签文字（英文），触发时被替换
+  └─ span.kbds          ← 快捷键芯片，与 tt-lbl 同级的兄弟节点
+       └─ span.kbd
+```
+
+节点上不保留来源属性，所以「按来源换文案」看似无解。0.7.3 找到的绕法是把**触发器**搬进选择器：
+
+```css
+body:has(.tb-add:hover) .tooltip > .tt-lbl { font-size: 0 !important; letter-spacing: 0 !important; }
+body:has(.tb-add:hover) .tooltip > .tt-lbl::before { content: "新建标签页" !important; font-size: 12px !important; }
+```
+
+- `font-size: 0` 隐掉英文，`::before` 用 `!important` 补中文（`.tt-lbl` 自带 `font-size`，不加 `!important` 压不住）。
+- 芯片是 tt-lbl 的**兄弟**节点，不受 `font-size: 0` 影响，`Ctrl` `Shift` `T` 原样保留。
+- 气泡位置、圆角、淡入动画全部沿用原生，视觉与原生一致。
+- 表里没列出的控件仍显示英文原样，不会误伤。
+- `body:has()` 每帧只对 body 一个元素求值，开销可忽略。
+
+「悬停到某个控件时才能有这个选择器」的写法依赖 `:has()` —— 引擎支持它（见第 5 节）。
+
+已覆盖 19 个触发器（`tools/gen_tooltips_css.py` 的 `TRIGGERS` 表，输出 `zh-cn-tooltips.css`）：顶栏新建标签页/文件面板/向右分屏/向下分屏/查找/运行命令/设置/待处理通知、窗口最小化/最大化/关闭、切换会话、账户头像、标签页关闭、窗格头放大/关闭/画中画/分屏、窗格菜单。
+
+实测（0.9.38）：`.tt-lbl` 计算字号为 `0px`、`::before` 生效，气泡内显示「设置 Ctrl+,」「新建标签页 Ctrl Shift T」「向右分屏」「向下分屏 Ctrl Shift O」「查找 Ctrl Shift F」「文件面板 Ctrl Shift E」「待处理通知 Ctrl Shift I」「最小化」「关闭窗口」「切换会话」「已登录 Stencil」。
+
+**仍不可做**：命令面板（`#pal` 打开即聚焦，见 3.2）与查找栏（`input.find-in`，placeholder 是原生 attribute）里的英文占位符。
 
 ### 3.2 输入框占位符 —— 不可做
 
@@ -292,13 +320,14 @@ omp 对话（`What are we cooking?`、`Send`、上下文百分比）、终端输
 | 设置：标题 / 分组 / 14 个导航项 | ✅ |
 | 设置正文：14 个页面标题、97 个节标题、10 个页面整页正文 | ✅（透镜/数据库/Git/键盘的行文字待做） |
 | 文件面板：空目录标题与按钮 | ✅ |
-| 标签栏、工具栏、窗口按钮（只有 `title`） | ⛔ tooltip 限制 |
+| 顶栏 / 窗口 / 窗格头 19 个按钮的 tooltip | ✅（0.7.3） |
 | 右键菜单（无动作标识） | ⛔ 选择器限制 |
-| 输入框占位符 | ⛔ 引擎限制 |
+| 设置页搜索框占位符 | ✅（0.7.2） |
+| 命令面板 / 查找栏占位符（打开即聚焦） | ⛔ 引擎限制 |
 | toast / 错误 / 对话框 / 搜索回显 | ⛔ 无文本钩子 |
 | 原生菜单、omp 对话、终端内容 | — 不在范围 |
 
-CSS 能做到的上限基本到顶了。剩下两项（tooltip、右键菜单）差的是上游一个 `data-action` / `data-tip` 标识；占位符和动态文本要等 i18n 字符串表。
+CSS 能做到的上限基本到顶了。工具提示靠 `body:has(:hover)` 拿下；剩下的文件树右键菜单差的是上游一个 `data-action` 标识，聚焦输入框的占位符和动态文本要等 i18n 字符串表。
 
 ---
 

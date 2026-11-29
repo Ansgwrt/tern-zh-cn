@@ -1,0 +1,83 @@
+/* Tern 简体中文 —— 原生 tooltip 汉化（由 tools/gen_tooltips_css.py 生成，勿手改）
+
+   机制：tooltip 是单例 div.tooltip，文字写在 span.tt-lbl、快捷键芯片写在同级 span.kbds。
+   CSS 无法「按触发者」选中 tt-lbl，所以用 body:has(TRIGGER:hover) 把触发者搬进选择器：
+   悬停到已知控件时隐掉英文、补中文；芯片是兄弟节点，字号不受影响，原样保留。
+   未列入的控件仍显示英文，不会被误伤。
+*/
+
+/* 已登录 Stencil */
+body:has(#tabbar .tn-peers:hover) .tooltip > .tt-lbl { font-size: 0 !important; letter-spacing: 0 !important; }
+body:has(#tabbar .tn-peers:hover) .tooltip > .tt-lbl::before { content: "已登录 Stencil" !important; font-size: 12px !important; letter-spacing: 0 !important; }
+
+/* 切换会话 */
+body:has(#tabbar .tn-session-tab:hover) .tooltip > .tt-lbl { font-size: 0 !important; letter-spacing: 0 !important; }
+body:has(#tabbar .tn-session-tab:hover) .tooltip > .tt-lbl::before { content: "切换会话" !important; font-size: 12px !important; letter-spacing: 0 !important; }
+
+/* 新建标签页 */
+body:has(.tb-add:hover) .tooltip > .tt-lbl { font-size: 0 !important; letter-spacing: 0 !important; }
+body:has(.tb-add:hover) .tooltip > .tt-lbl::before { content: "新建标签页" !important; font-size: 12px !important; letter-spacing: 0 !important; }
+
+/* 文件面板 */
+body:has(.tb-tools > .tn-files-t:hover) .tooltip > .tt-lbl { font-size: 0 !important; letter-spacing: 0 !important; }
+body:has(.tb-tools > .tn-files-t:hover) .tooltip > .tt-lbl::before { content: "文件面板" !important; font-size: 12px !important; letter-spacing: 0 !important; }
+
+/* 向右分屏 */
+body:has(.tb-tools > [aria-label="Split right"]:hover) .tooltip > .tt-lbl { font-size: 0 !important; letter-spacing: 0 !important; }
+body:has(.tb-tools > [aria-label="Split right"]:hover) .tooltip > .tt-lbl::before { content: "向右分屏" !important; font-size: 12px !important; letter-spacing: 0 !important; }
+
+/* 向下分屏 */
+body:has(.tb-tools > [aria-label="Split down"]:hover) .tooltip > .tt-lbl { font-size: 0 !important; letter-spacing: 0 !important; }
+body:has(.tb-tools > [aria-label="Split down"]:hover) .tooltip > .tt-lbl::before { content: "向下分屏" !important; font-size: 12px !important; letter-spacing: 0 !important; }
+
+/* 查找 */
+body:has(.tb-tools > [aria-label="Find"]:hover) .tooltip > .tt-lbl { font-size: 0 !important; letter-spacing: 0 !important; }
+body:has(.tb-tools > [aria-label="Find"]:hover) .tooltip > .tt-lbl::before { content: "查找" !important; font-size: 12px !important; letter-spacing: 0 !important; }
+
+/* 运行命令 */
+body:has(.tb-cmdk:hover) .tooltip > .tt-lbl { font-size: 0 !important; letter-spacing: 0 !important; }
+body:has(.tb-cmdk:hover) .tooltip > .tt-lbl::before { content: "运行命令" !important; font-size: 12px !important; letter-spacing: 0 !important; }
+
+/* 设置 */
+body:has(.tb-prefs:hover) .tooltip > .tt-lbl { font-size: 0 !important; letter-spacing: 0 !important; }
+body:has(.tb-prefs:hover) .tooltip > .tt-lbl::before { content: "设置" !important; font-size: 12px !important; letter-spacing: 0 !important; }
+
+/* 待处理通知 */
+body:has(.tn-ib-badge:hover) .tooltip > .tt-lbl { font-size: 0 !important; letter-spacing: 0 !important; }
+body:has(.tn-ib-badge:hover) .tooltip > .tt-lbl::before { content: "待处理通知" !important; font-size: 12px !important; letter-spacing: 0 !important; }
+
+/* 最小化 */
+body:has(.csd-ctl > .csd-min:hover) .tooltip > .tt-lbl { font-size: 0 !important; letter-spacing: 0 !important; }
+body:has(.csd-ctl > .csd-min:hover) .tooltip > .tt-lbl::before { content: "最小化" !important; font-size: 12px !important; letter-spacing: 0 !important; }
+
+/* 最大化 */
+body:has(.csd-ctl > .csd-max:hover) .tooltip > .tt-lbl { font-size: 0 !important; letter-spacing: 0 !important; }
+body:has(.csd-ctl > .csd-max:hover) .tooltip > .tt-lbl::before { content: "最大化" !important; font-size: 12px !important; letter-spacing: 0 !important; }
+
+/* 关闭窗口 */
+body:has(.csd-ctl > .csd-close:hover) .tooltip > .tt-lbl { font-size: 0 !important; letter-spacing: 0 !important; }
+body:has(.csd-ctl > .csd-close:hover) .tooltip > .tt-lbl::before { content: "关闭窗口" !important; font-size: 12px !important; letter-spacing: 0 !important; }
+
+/* 关闭标签页 */
+body:has(button.tt > .tn-tx:hover) .tooltip > .tt-lbl { font-size: 0 !important; letter-spacing: 0 !important; }
+body:has(button.tt > .tn-tx:hover) .tooltip > .tt-lbl::before { content: "关闭标签页" !important; font-size: 12px !important; letter-spacing: 0 !important; }
+
+/* 放大块 */
+body:has(.tn-head .tn-zoomb:hover) .tooltip > .tt-lbl { font-size: 0 !important; letter-spacing: 0 !important; }
+body:has(.tn-head .tn-zoomb:hover) .tooltip > .tt-lbl::before { content: "放大块" !important; font-size: 12px !important; letter-spacing: 0 !important; }
+
+/* 关闭块 */
+body:has(.tn-head .tn-close:hover) .tooltip > .tt-lbl { font-size: 0 !important; letter-spacing: 0 !important; }
+body:has(.tn-head .tn-close:hover) .tooltip > .tt-lbl::before { content: "关闭块" !important; font-size: 12px !important; letter-spacing: 0 !important; }
+
+/* 画中画 */
+body:has(.tn-head .tn-pipb:hover) .tooltip > .tt-lbl { font-size: 0 !important; letter-spacing: 0 !important; }
+body:has(.tn-head .tn-pipb:hover) .tooltip > .tt-lbl::before { content: "画中画" !important; font-size: 12px !important; letter-spacing: 0 !important; }
+
+/* 分屏 */
+body:has(.tn-split:hover) .tooltip > .tt-lbl { font-size: 0 !important; letter-spacing: 0 !important; }
+body:has(.tn-split:hover) .tooltip > .tt-lbl::before { content: "分屏" !important; font-size: 12px !important; letter-spacing: 0 !important; }
+
+/* 窗格菜单 */
+body:has(.tn-pane > .tn-grip:hover) .tooltip > .tt-lbl { font-size: 0 !important; letter-spacing: 0 !important; }
+body:has(.tn-pane > .tn-grip:hover) .tooltip > .tt-lbl::before { content: "窗格菜单" !important; font-size: 12px !important; letter-spacing: 0 !important; }
