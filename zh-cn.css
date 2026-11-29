@@ -115,6 +115,7 @@
 
 
 
+
 /* ══ 设置 · 正文（变量表方案）═════════════════════════════════════
  * 变量表带 :has()，正文规则不带；行数多的页面把变量下沉到 section，避免整页继承。
  * 没翻译的页面没有这些变量 → 回落到原字号、内容为空，英文原样显示。
@@ -1150,6 +1151,8 @@
   --ht-1-1: 0px;
   --zh-1-1: "「新建数据库」与「打开数据库」从哪里开始。";
   --hh-1-1: 0px;
+  --zb-1-2-1: "选择…";
+  --hb-1-2-1: 0px;
   --zt-1-2: "文件夹";
   --ht-1-2: 0px;
   --zh-1-2: "选「始终使用此位置」时从哪里开始；本会话按位置启动时，每次启动也在这里。";
@@ -2690,6 +2693,10 @@
   --ht-2-1: 0px;
   --zb-2-1-1: "切换会话…";
   --hb-2-1-1: 0px;
+  --zg-2-2-1: "切换";
+  --hg-2-2-1: 0px;
+  --zg-2-2-2: "停留";
+  --hg-2-2-2: 0px;
   --zt-2-2: "点击其他会话的标签页";
   --ht-2-2: 0px;
   --zh-2-2: "在侧边标签列表与调度中心里。选「停留」则要双击才切换；会话切换器（Ctrl+Shift+Space）与收件箱始终切换。";
@@ -2896,6 +2903,8 @@
   & > div:nth-of-type(1) > .pf-lbl > .h::after { content: var(--zh-1-1, ""); }
   & > div:nth-of-type(1) > .pf-lbl > .t { font-size: var(--ht-1-1, 13px); }
   & > div:nth-of-type(1) > .pf-lbl > .t::after { content: var(--zt-1-1, ""); }
+  & > div:nth-of-type(2) > .pf-ctl .btn:nth-of-type(1) { font-size: var(--hb-1-2-1, 12px); }
+  & > div:nth-of-type(2) > .pf-ctl .btn:nth-of-type(1)::after { content: var(--zb-1-2-1, ""); }
   & > div:nth-of-type(2) > .pf-ctl .pf-seg > button:nth-of-type(1) { font-size: var(--hg-1-2-1, 12.5px); }
   & > div:nth-of-type(2) > .pf-ctl .pf-seg > button:nth-of-type(1)::after { content: var(--zg-1-2-1, ""); }
   & > div:nth-of-type(2) > .pf-ctl .pf-seg > button:nth-of-type(2) { font-size: var(--hg-1-2-2, 12.5px); }
@@ -2956,6 +2965,10 @@
   & > div:nth-of-type(1) > .pf-lbl > .t::after { content: var(--zt-2-1, ""); }
   & > div:nth-of-type(2) > .pf-ctl .btn:nth-of-type(1) { font-size: var(--hb-2-2-1, 12px); }
   & > div:nth-of-type(2) > .pf-ctl .btn:nth-of-type(1)::after { content: var(--zb-2-2-1, ""); }
+  & > div:nth-of-type(2) > .pf-ctl .pf-seg > button:nth-of-type(1) { font-size: var(--hg-2-2-1, 12.5px); }
+  & > div:nth-of-type(2) > .pf-ctl .pf-seg > button:nth-of-type(1)::after { content: var(--zg-2-2-1, ""); }
+  & > div:nth-of-type(2) > .pf-ctl .pf-seg > button:nth-of-type(2) { font-size: var(--hg-2-2-2, 12.5px); }
+  & > div:nth-of-type(2) > .pf-ctl .pf-seg > button:nth-of-type(2)::after { content: var(--zg-2-2-2, ""); }
   & > div:nth-of-type(2) > .pf-lbl > .h { font-size: var(--hh-2-2, 12px); }
   & > div:nth-of-type(2) > .pf-lbl > .h::after { content: var(--zh-2-2, ""); }
   & > div:nth-of-type(2) > .pf-lbl > .t { font-size: var(--ht-2-2, 13px); }
